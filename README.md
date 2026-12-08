@@ -41,6 +41,23 @@ pip install -r requirements.txt
 
 Derived variables (see scripts for exact formulas): `HOMA_IR = FPG×FINS/22.5`; `HOMA_B = 20×FINS/(FPG−3.5)`; `Matsuda = 10000/√(FPG×FINS×meanG×meanI)`; `AUC_I/AUC_C` = trapezoidal area/180 min; `DI = (ΔI30/ΔG30)/HOMA_IR`; subtype labels assigned by ANDIS signature rules (lowest HOMA-β → SIDD-like; highest BMI → SIRD/MOD-like; oldest → MD-like; remainder → hyperglycaemic).
 
+## Manuscript figures (English-labelled)
+
+The `fig_en/` directory contains standalone plotting scripts that regenerate the English-labelled versions of the manuscript figures from `_clustered.pkl`. They reproduce the plotting layer of the corresponding analysis scripts with English labels; the underlying data and statistics are unchanged.
+
+| Script | Figure |
+|---|---|
+| `fig_en/fig1_flowchart_en.py` | Fig. 1 — study enrolment flowchart |
+| `fig_en/fig2_cluster_en.py` | Fig. 2 — subtype phenotype heatmap and complication prevalence |
+| `fig_en/fig3_forest_en.py` | Fig. 3 — forest plot of adjusted subtype–complication ORs |
+| `fig_en/fig4_cal_dca_en.py` | Fig. 4 — calibration curves and decision-curve analysis |
+| `fig_en/fig5_compare_en.py` | Fig. 5 — eight-algorithm benchmarking |
+| `fig_en/fig6_nomogram_en.py` | Fig. 6 — nomogram for carotid plaque risk |
+| `fig_en/figS1_simple_en.py` | Fig. S1 — surrogate-index AUC heatmap |
+| `fig_en/figS2_rcs_en.py` | Fig. S2 — restricted cubic spline dose–response |
+| `fig_en/figS3_robustness_en.py` | Fig. S3 — cluster robustness panels |
+| `fig_en/figS4_shap_en.py` | Fig. S4 — SHAP variable-attribution panels |
+
 ## Citation
 
 If you use this code, please cite the manuscript (citation details will be updated upon publication) and this archived release via its Zenodo DOI.
