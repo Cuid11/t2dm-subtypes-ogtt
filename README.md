@@ -1,6 +1,6 @@
 # Data-driven subtypes of newly diagnosed, treatment-naïve type 2 diabetes and their chronic complication profiles at diagnosis
 
-Analysis code for the manuscript: *"Data-driven subtypes of newly diagnosed, treatment-naïve type 2 diabetes and their chronic complication profiles at diagnosis: a cross-sectional study with five-point OGTT phenotyping"*.
+Analysis code for the manuscript: *"Data-driven subtypes of newly diagnosed, treatment-naïve type 2 diabetes and their chronic complication profiles at diagnosis: a cross-sectional study with five-point OGTT phenotyping and external validation in NHANES"*.
 
 ## Overview
 
@@ -10,6 +10,7 @@ This repository contains the complete analysis pipeline used to:
 2. Characterise chronic complication profiles at diagnosis (fatty liver, carotid plaque, diabetic peripheral neuropathy by nerve conduction studies, diabetic retinopathy) and test adjusted subtype–complication associations.
 3. Build and validate parsimonious prediction models (LASSO-logistic; bootstrap optimism correction; temporal validation; eight-algorithm benchmarking; calibration and decision-curve analysis).
 4. Assess incremental value of OGTT curve-derived indices and subtype labels (DeLong test, IDI, continuous NRI), clustering robustness (k=3/5 sensitivity, Gaussian mixture, Ward hierarchical clustering) and variable attribution by exact linear SHAP.
+5. Externally validate the subtype structure and the SIRD/MOD-like–fatty-liver association in an independent population-based cohort (NHANES 2007–2018, n=703).
 
 ## Data availability
 
@@ -38,8 +39,19 @@ pip install -r requirements.txt
 | 9 | `model_compare.py` | Eight-algorithm benchmarking (repeated cross-validation) |
 | 10 | `incremental_value.py` | Incremental value of curve-derived indices and subtype labels: ΔAUC (DeLong), IDI, continuous NRI with bootstrap 95% CIs |
 | 11 | `robustness_shap.py` | Cluster-number criteria (silhouette, GMM BIC), k=3/k=5 sensitivity, GMM/Ward concordance, exact linear SHAP attribution |
+| 12 | `upgrade_analyses.py` | Temporal validation (train ≤2025 → test 2026), E-values, screening-yield analyses (case capture, NNS, Youden-optimal FLI threshold), joint conditional models (FLI × lnHOMA-IR), subgroup interactions |
 
 Derived variables (see scripts for exact formulas): `HOMA_IR = FPG×FINS/22.5`; `HOMA_B = 20×FINS/(FPG−3.5)`; `Matsuda = 10000/√(FPG×FINS×meanG×meanI)`; `AUC_I/AUC_C` = trapezoidal area/180 min; `DI = (ΔI30/ΔG30)/HOMA_IR`; subtype labels assigned by ANDIS signature rules (lowest HOMA-β → SIDD-like; highest BMI → SIRD/MOD-like; oldest → MD-like; remainder → hyperglycaemic).
+
+## External validation in NHANES
+
+The `nhanes/` directory contains the external-validation pipeline (NHANES 2007–2018, fasting morning subsample):
+
+| Script | Purpose |
+|---|---|
+| `nhanes/nhanes_download.py` | Download and merge NHANES cycles (glucose, insulin, HbA1c, anthropometry, medications, transient elastography) |
+| `nhanes/nhanes_cohort.py` | Define the validation cohort: adults with laboratory-defined, previously undiagnosed and untreated diabetes; compute HOMA indices identically to the primary cohort |
+| `nhanes/nhanes_validation.py` | Nearest-centroid projection onto the four study-cohort centroids, independent de novo k-means (ARI), and the SIRD/MOD-like–fatty-liver association (FLI ≥60; CAP-defined sensitivity analysis) |
 
 ## Manuscript figures (English-labelled)
 

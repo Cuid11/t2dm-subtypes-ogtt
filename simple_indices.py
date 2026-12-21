@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei"]
 plt.rcParams["axes.unicode_minus"] = False
 
-cc = pd.read_pickle(r"D:\投稿\总院数据库\总院数据库\_clustered.pkl")
+cc = pd.read_pickle('_clustered.pkl')
 
 c_tg   = [c for c in cc.columns if c.startswith("【TG】")][0]
 c_hdl  = [c for c in cc.columns if c.startswith("【HDL-C】")][0]
@@ -33,8 +33,8 @@ d["FPG"] = pd.to_numeric(d[c_fpg], errors="coerce")    # mmol/L
 tg_mg, fpg_mg = d["TG"] * 88.57, d["FPG"] * 18
 d["TyG"] = np.log(tg_mg * fpg_mg / 2)
 d["TyG_BMI"] = d["TyG"] * d["BMI_c"]
-d["FLI"] = (np.exp(0.953*np.log(d["TG"]) + 0.139*d["BMI_c"] + 0.718*np.log(d["GGT"]) + 0.053*d["腰围"] - 15.745)
-            / (1 + np.exp(0.953*np.log(d["TG"]) + 0.139*d["BMI_c"] + 0.718*np.log(d["GGT"]) + 0.053*d["腰围"] - 15.745)) * 100)
+d["FLI"] = (np.exp(0.953*np.log(d["TG"] * 88.57) + 0.139*d["BMI_c"] + 0.718*np.log(d["GGT"]) + 0.053*d["腰围"] - 15.745)
+            / (1 + np.exp(0.953*np.log(d["TG"] * 88.57) + 0.139*d["BMI_c"] + 0.718*np.log(d["GGT"]) + 0.053*d["腰围"] - 15.745)) * 100)
 # LAP: 男(腰围-65)×TG, 女(腰围-58)×TG
 male = d["男"] == 1
 d["LAP"] = np.where(male, (d["腰围"]-65)*d["TG"], (d["腰围"]-58)*d["TG"])
@@ -94,7 +94,7 @@ res = pd.DataFrame(rows).T
 pd.set_option("display.width", 250)
 print("===== 单指标AUC对比 =====")
 print(res.to_string())
-res.to_excel(r"D:\投稿\总院数据库\总院数据库\简易指标AUC对比.xlsx")
+res.to_excel('simple_indices_auc.xlsx')
 
 # 图：热图式AUC对比
 fig, ax = plt.subplots(figsize=(9.5, 5.2))
@@ -111,5 +111,5 @@ for i in range(mat.shape[0]):
 ax.set_title("简易指标 vs OGTT衍生金标准：单指标预测并发症AUC\n(初发未用药T2DM, n=339)", fontsize=12, fontweight="bold")
 plt.colorbar(im, ax=ax, fraction=0.03, pad=0.02, label="AUC")
 plt.tight_layout()
-plt.savefig(r"D:\投稿\总院数据库\总院数据库\simple_indices_auc.png", dpi=200, bbox_inches="tight")
+plt.savefig('simple_indices_auc.png', dpi=200, bbox_inches='tight')
 print("saved: simple_indices_auc.png")

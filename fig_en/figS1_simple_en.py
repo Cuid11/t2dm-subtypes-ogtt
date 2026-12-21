@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 plt.rcParams["font.sans-serif"] = ["Arial", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
-cc = pd.read_pickle(r"D:\投稿\总院数据库\总院数据库\_clustered.pkl")
+cc = pd.read_pickle('_clustered.pkl')
 c_tg   = [c for c in cc.columns if c.startswith("【TG】")][0]
 c_hdl  = [c for c in cc.columns if c.startswith("【HDL-C】")][0]
 c_ggt  = [c for c in cc.columns if c.startswith("【GGT】")][0]
@@ -30,8 +30,8 @@ d["FPG"] = pd.to_numeric(d[c_fpg], errors="coerce")
 tg_mg, fpg_mg = d["TG"] * 88.57, d["FPG"] * 18
 d["TyG"] = np.log(tg_mg * fpg_mg / 2)
 d["TyG_BMI"] = d["TyG"] * d["BMI_c"]
-d["FLI"] = (np.exp(0.953*np.log(d["TG"]) + 0.139*d["BMI_c"] + 0.718*np.log(d["GGT"]) + 0.053*d["腰围"] - 15.745)
-            / (1 + np.exp(0.953*np.log(d["TG"]) + 0.139*d["BMI_c"] + 0.718*np.log(d["GGT"]) + 0.053*d["腰围"] - 15.745)) * 100)
+d["FLI"] = (np.exp(0.953*np.log(d["TG"] * 88.57) + 0.139*d["BMI_c"] + 0.718*np.log(d["GGT"]) + 0.053*d["腰围"] - 15.745)
+            / (1 + np.exp(0.953*np.log(d["TG"] * 88.57) + 0.139*d["BMI_c"] + 0.718*np.log(d["GGT"]) + 0.053*d["腰围"] - 15.745)) * 100)
 male = d["男"] == 1
 d["LAP"] = np.where(male, (d["腰围"]-65)*d["TG"], (d["腰围"]-58)*d["TG"])
 d.loc[d["LAP"] < 0, "LAP"] = np.nan
@@ -75,6 +75,6 @@ ax.set_title("Simple surrogate indices vs OGTT-derived gold standards: single-in
              "(newly diagnosed, treatment-naive T2DM, n = 339)", fontsize=11.5, fontweight="bold")
 plt.colorbar(im, ax=ax, fraction=0.03, pad=0.02, label="AUC")
 plt.tight_layout()
-plt.savefig(r"D:\投稿\总院数据库\总院数据库\figS1_simple_indices_EN.png", dpi=200, bbox_inches="tight")
+plt.savefig('figS1_simple_indices_EN.png', dpi=200, bbox_inches='tight')
 print("saved: figS1_simple_indices_EN.png")
 print(mat.round(3).to_string())
