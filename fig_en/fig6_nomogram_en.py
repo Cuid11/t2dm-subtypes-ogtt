@@ -10,7 +10,7 @@ import statsmodels.api as sm
 plt.rcParams["font.sans-serif"] = ["Arial", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
-cc = pd.read_pickle(r"D:\投稿\总院数据库\总院数据库\_clustered.pkl")
+cc = pd.read_pickle('_clustered.pkl')
 c_hdl = [c for c in cc.columns if c.startswith("【HDL-C】")][0]
 d = cc.copy()
 d["HDL"] = pd.to_numeric(d[c_hdl], errors="coerce")
@@ -66,7 +66,11 @@ for i, (name, kind) in enumerate(rows):
         lo, hi = rng[s]
         p_lo, p_hi = pts(s, lo), pts(s, hi)
         ax.plot([x_of_pts(p_lo), x_of_pts(p_hi)], [yp, yp], color="black", lw=1)
-        ticks = np.linspace(lo, hi, 6)
+        # 整齐刻度（等数字步长），仅取落在变量取值范围内的
+        tick_map = {"年龄_c": [30, 40, 50, 60, 70],
+                    "BMI_c": [36, 32, 28, 24],
+                    "HDL": [0.6, 0.9, 1.2, 1.5, 1.8]}
+        ticks = [v for v in tick_map[s] if lo - 1e-9 <= v <= hi + 1e-9]
         for v in ticks:
             pv = pts(s, v)
             ax.plot([x_of_pts(pv)] * 2, [yp, yp + 0.13], color="black", lw=0.8)
@@ -97,5 +101,5 @@ ax.set_title("Nomogram: carotid plaque risk in newly diagnosed T2DM "
              "Internally developed; not externally validated",
              fontsize=12.5, fontweight="bold")
 plt.tight_layout()
-plt.savefig(r"D:\投稿\总院数据库\总院数据库\fig6_nomogram_EN.png", dpi=300, bbox_inches="tight")
+plt.savefig('fig6_nomogram_EN.png', dpi=300, bbox_inches='tight')
 print("saved: fig6_nomogram_EN.png")
