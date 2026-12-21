@@ -83,12 +83,12 @@ for i, (name, kind) in enumerate(rows):
         def tp_of_prob(p):
             lp = np.log(p / (1 - p))
             return (lp - const_off) * 100 / span_max
-        probs = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95]
+        probs = [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95]
         tps = [tp_of_prob(p) for p in probs]
-        lo_tp, hi_tp = max(0, min(tps) - 5), min(tot_max, max(tps) + 5)
-        ax.plot([x_of_pts(lo_tp), x_of_pts(hi_tp)], [yp, yp], color="black", lw=1)
+        # 风险轴贯穿整个总分轴（0..tot_max），刻度只标落在范围内的概率
+        ax.plot([x_of_pts(0), x_of_pts(tot_max)], [yp, yp], color="black", lw=1)
         for p, tp in zip(probs, tps):
-            if lo_tp <= tp <= hi_tp:
+            if 0 <= tp <= tot_max:
                 ax.plot([x_of_pts(tp)] * 2, [yp, yp + 0.13], color="black", lw=0.8)
                 ax.text(x_of_pts(tp), yp + 0.28, f"{p:.2f}", ha="center", fontsize=8)
 
