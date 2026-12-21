@@ -40,8 +40,8 @@ for i in range(4):
 ns = cc["亚型"].value_counts().reindex(order_cn)
 axes[0].set_yticks(range(4))
 axes[0].set_yticklabels([f"{o}\n(n={ns[c]})" for o, c in zip(order_en, order_cn)], fontsize=9.5)
-axes[0].set_title("A  Subtype phenotypes (colour = z-score; numbers = means on the clustering-variable scale (ln indices as mean of ln))",
-                  fontsize=11.5, fontweight="bold")
+axes[0].set_title("A  Subtype phenotypes\n(colour: z-score; numbers: means; ln indices as mean of ln)",
+                  fontsize=11, fontweight="bold")
 plt.colorbar(im, ax=axes[0], fraction=0.03, pad=0.02)
 
 # ---- B: complication prevalence ----
