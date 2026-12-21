@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 plt.rcParams["font.sans-serif"] = ["Arial", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
-cc = pd.read_pickle('_clustered.pkl')
+cc = pd.read_pickle(r"D:\投稿\总院数据库\总院数据库\_clustered.pkl")
 c_tg   = [c for c in cc.columns if c.startswith("【TG】")][0]
 c_hdl  = [c for c in cc.columns if c.startswith("【HDL-C】")][0]
 c_ggt  = [c for c in cc.columns if c.startswith("【GGT】")][0]
@@ -40,7 +40,7 @@ d.loc[(d["WBC"] - d["NEU"]) <= 0, "NLR"] = np.nan
 
 INDICES = ["TyG", "TyG_BMI", "FLI", "LAP", "NLR", "HOMA_IR", "Matsuda", "HOMA_B"]
 CN = {"TyG":"TyG", "TyG_BMI":"TyG-BMI", "FLI":"FLI", "LAP":"LAP", "NLR":"NLR",
-      "HOMA_IR":"HOMA-IR", "Matsuda":"Matsuda", "HOMA_B":"HOMA-beta"}
+      "HOMA_IR":"HOMA-IR", "Matsuda":"Matsuda", "HOMA_B":"HOMA-β"}
 OUT = {"脂肪肝": "Fatty liver", "斑块": "Carotid plaque",
        "DPN_2条以上": "DPN (≥2 nerves)", "糖网": "Diabetic retinopathy"}
 
@@ -71,10 +71,10 @@ for i in range(mat.shape[0]):
         if not np.isnan(v):
             ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=9,
                     color="white" if v > 0.75 else "black")
-ax.set_title("Simple surrogate indices vs OGTT-derived gold standards: single-index AUC\n"
-             "(newly diagnosed, treatment-naive T2DM, n = 339)", fontsize=11.5, fontweight="bold")
+ax.set_title("Benchmarking of simple surrogate indices against OGTT-derived indices: single-index AUC\n"
+             "(newly diagnosed, treatment-naïve T2DM; analysis n = 190–310 by outcome)", fontsize=11.5, fontweight="bold")
 plt.colorbar(im, ax=ax, fraction=0.03, pad=0.02, label="AUC")
 plt.tight_layout()
-plt.savefig('figS1_simple_indices_EN.png', dpi=200, bbox_inches='tight')
+plt.savefig(r"D:\投稿\总院数据库\总院数据库\figS1_simple_indices_EN.png", dpi=300, bbox_inches="tight")
 print("saved: figS1_simple_indices_EN.png")
 print(mat.round(3).to_string())

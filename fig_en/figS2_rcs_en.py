@@ -16,7 +16,7 @@ cc = pd.read_pickle(r"D:\投稿\总院数据库\总院数据库\_clustered.pkl")
 d = cc.copy()
 
 exposures = {"HOMA_IR": "HOMA-IR", "Matsuda": "Matsuda index",
-             "HbA1c_c": "HbA1c (%)", "BMI_c": "BMI (kg/m2)"}
+             "HbA1c_c": "HbA1c (%)", "BMI_c": "BMI (kg/m²)"}
 outcomes = {"脂肪肝": "Fatty liver", "斑块": "Carotid plaque",
             "DPN_2条以上": "DPN (≥2 nerves)"}
 
@@ -58,9 +58,9 @@ for i, (xcol, xname) in enumerate(exposures.items()):
         if i == 3: ax.set_xlabel(xname, fontsize=9)
         if j == 0: ax.set_ylabel("Predicted probability", fontsize=9)
 
-fig.suptitle("Dose-response of OGTT phenotype indices with complications at diagnosis\n"
+fig.suptitle("Dose–response of metabolic indices with complications at diagnosis\n"
              "(restricted cubic splines, adjusted for age and sex; grey ticks = data density)",
              fontsize=12, fontweight="bold")
 plt.tight_layout(rect=[0, 0, 1, 0.95])
-plt.savefig(r"D:\投稿\总院数据库\总院数据库\figS2_rcs_doseresponse_EN.png", dpi=180, bbox_inches="tight")
+plt.savefig(r"D:\投稿\总院数据库\总院数据库\figS2_rcs_doseresponse_EN.png", dpi=300, bbox_inches="tight")
 print("saved: figS2_rcs_doseresponse_EN.png")

@@ -17,7 +17,7 @@ import lightgbm as lgb
 plt.rcParams["font.sans-serif"] = ["Arial", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
-cc = pd.read_pickle('_clustered.pkl')
+cc = pd.read_pickle(r"D:\投稿\总院数据库\总院数据库\_clustered.pkl")
 c_smoke = [c for c in cc.columns if c.startswith("【吸烟史】")][0]
 c_hp    = [c for c in cc.columns if c.startswith("【高血压史】")][0]
 c_tg    = [c for c in cc.columns if c.startswith("【TG】")][0]
@@ -71,7 +71,7 @@ for ykey, yname in OUT.items():
     print(f"{yname} (n={len(y)}): best={best} AUC={r[best][0]:.3f}")
 
 fig, axes = plt.subplots(1, 4, figsize=(17, 4.8), sharey=True)
-# Morandi muted palette (8 colours)
+# 莫兰迪低饱和配色（8 色）
 MORANDI = ["#8C9CB3", "#C4A69D", "#A8B5A0", "#B8A9C9",
            "#D1BFA7", "#7F9AA8", "#C98E8E", "#9BA3A8"]
 colors = MORANDI
@@ -90,9 +90,9 @@ for ax, (ykey, yname) in zip(axes, OUT.items()):
     ax.set_ylim(0.4, 1.0)
     ax.set_title(yname, fontsize=12, fontweight="bold")
     ax.spines[["top", "right"]].set_visible(False)
-axes[0].set_ylabel("AUC (5-fold x 3-repeat CV, mean +/- SD)")
+axes[0].set_ylabel("AUC (5-fold × 3-repeat CV, mean ± SD)")
 fig.suptitle("Discriminating complications at diagnosis in newly diagnosed T2DM: "
              "comparison of 8 algorithms (12 predictors)", fontsize=13, fontweight="bold")
 plt.tight_layout(rect=[0, 0, 1, 0.94])
-plt.savefig('fig5_model_comparison_EN.png', dpi=200, bbox_inches='tight')
+plt.savefig(r"D:\投稿\总院数据库\总院数据库\fig5_model_comparison_EN.png", dpi=300, bbox_inches="tight")
 print("saved: fig5_model_comparison_EN.png")

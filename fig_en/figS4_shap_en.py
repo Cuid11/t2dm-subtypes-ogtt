@@ -50,11 +50,11 @@ PRED = ["年龄_c", "男", "BMI_c", "腰围", "HbA1c_c", "FPG",
 DYN = ["lnMatsuda", "lnDI", "lnIGI", "lnAUC_I", "lnAUC_C", "INS峰时", "ln峰值倍数"]
 SUB = list(sub_dum.columns)
 PRED_EN = {"年龄_c": "Age", "男": "Male", "BMI_c": "BMI", "腰围": "Waist circumference",
-           "HbA1c_c": "HbA1c", "FPG": "FPG", "lnHOMA_IR": "ln HOMA-IR", "lnHOMA_B": "ln HOMA-beta",
-           "lnTG": "ln TG", "HDL": "HDL-C", "吸烟": "Smoking", "高血压": "Hypertension",
-           "lnMatsuda": "ln Matsuda", "lnDI": "ln disposition index", "lnIGI": "ln IGI",
-           "lnAUC_I": "ln insulin AUC", "lnAUC_C": "ln C-peptide AUC",
-           "INS峰时": "Insulin peak time", "ln峰值倍数": "ln peak ratio",
+           "HbA1c_c": "HbA1c", "FPG": "FPG", "lnHOMA_IR": "log HOMA-IR", "lnHOMA_B": "log HOMA-β",
+           "lnTG": "log TG", "HDL": "HDL-C", "吸烟": "Smoking", "高血压": "Hypertension",
+           "lnMatsuda": "log Matsuda", "lnDI": "log disposition index", "lnIGI": "log IGI",
+           "lnAUC_I": "log insulin AUC", "lnAUC_C": "log C-peptide AUC",
+           "INS峰时": "Insulin peak time", "ln峰值倍数": "log peak ratio",
            "SIDD样(胰岛素缺乏)": "SIDD-like", "SIRD/MOD样(肥胖高IR)": "SIRD/MOD-like",
            "高糖型(β相对不足)": "Hyperglycaemic", "MD样(年长温和)": "MD-like"}
 OUT = {"脂肪肝": "Fatty liver", "斑块": "Carotid plaque",
@@ -87,7 +87,7 @@ s3 = linear_shap_importance(dd, PRED + DYN + SUB, "脂肪肝").tail(12)
 ax = axes[1, 1]
 names = [PRED_EN.get(f, f) for f in s3.index]
 ax.barh(names, s3.values, color="#cb181d")
-ax.set_title("E  Fatty liver (baseline + curve indices + subtype, top 12)",
+ax.set_title("E  Fatty liver (M3: baseline + curve indices + subtype, top 12)",
              fontweight="bold", fontsize=11)
 ax.set_xlabel("Mean |SHAP| value")
 ax.spines[["top", "right"]].set_visible(False)
@@ -97,5 +97,5 @@ axes[1, 2].axis("off")
 fig.suptitle("Variable attribution by exact linear SHAP (LASSO-logistic)",
              fontsize=13, fontweight="bold")
 plt.tight_layout(rect=[0, 0, 1, 0.96])
-plt.savefig(r"D:\投稿\总院数据库\总院数据库\figS4_shap_EN.png", dpi=200, bbox_inches="tight")
+plt.savefig(r"D:\投稿\总院数据库\总院数据库\figS4_shap_EN.png", dpi=300, bbox_inches="tight")
 print("saved: figS4_shap_EN.png")

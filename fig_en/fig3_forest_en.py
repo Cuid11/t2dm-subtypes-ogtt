@@ -14,8 +14,14 @@ cc = pd.read_pickle(r"D:\投稿\总院数据库\总院数据库\_clustered.pkl")
 c_smoke = [c for c in cc.columns if c.startswith("【吸烟史】")][0]
 c_hp    = [c for c in cc.columns if c.startswith("【高血压史】")][0]
 c_ldl   = [c for c in cc.columns if c.startswith("【LDL-C】")][0]
+c_acr   = [c for c in cc.columns if c.startswith("【尿ACR】")][0]
+c_egfr  = [c for c in cc.columns if c.startswith("【eGFR】")][0]
 
 d = cc.copy()
+_acr = pd.to_numeric(d[c_acr], errors="coerce")
+_egfr = pd.to_numeric(d[c_egfr], errors="coerce")
+d["DKD"] = ((_acr >= 30) | (_egfr < 60)).astype(float)
+d.loc[_acr.isna() & _egfr.isna(), "DKD"] = np.nan
 d["吸烟"] = pd.to_numeric(d[c_smoke], errors="coerce")
 d["高血压"] = pd.to_numeric(d[c_hp], errors="coerce")
 d["LDL"] = pd.to_numeric(d[c_ldl], errors="coerce")
@@ -23,7 +29,8 @@ d["亚型"] = pd.Categorical(d["亚型"],
     categories=["高糖型(β相对不足)", "SIDD样(胰岛素缺乏)", "SIRD/MOD样(肥胖高IR)", "MD样(年长温和)"])
 
 outcomes = {"脂肪肝": "Fatty liver", "斑块": "Carotid plaque",
-            "DPN_2条以上": "DPN (≥2 nerves)", "糖网": "Diabetic retinopathy"}
+            "DPN_2条以上": "DPN (≥2 nerves)", "糖网": "Diabetic retinopathy",
+            "DKD": "Diabetic kidney disease"}
 show_types = ["SIDD样(胰岛素缺乏)", "SIRD/MOD样(肥胖高IR)", "MD样(年长温和)"]
 st_en = {"SIDD样(胰岛素缺乏)": "SIDD-like", "SIRD/MOD样(肥胖高IR)": "SIRD/MOD-like",
          "MD样(年长温和)": "MD-like"}
@@ -60,7 +67,7 @@ for ykey, yname in outcomes.items():
 res = pd.DataFrame(results)
 
 # ================= forest plot =================
-fig, axes = plt.subplots(2, 2, figsize=(13, 10))
+fig, axes = plt.subplots(2, 3, figsize=(19, 10))
 axes = axes.flatten()
 tcolors = {"SIDD样(胰岛素缺乏)": "#d73027", "SIRD/MOD样(肥胖高IR)": "#fc8d59", "MD样(年长温和)": "#74add1"}
 
@@ -97,9 +104,10 @@ for ax, (ykey, yname) in zip(axes, outcomes.items()):
     ax.set_xlabel("OR (log scale, reference = Hyperglycaemic)")
     ax.spines[["top", "right"]].set_visible(False)
 
+axes[5].axis("off")
 fig.suptitle("Complication risk at diagnosis across four T2DM subtypes "
              "(logistic regression; circle = crude, square = adjusted for age/sex/smoking/hypertension/LDL-C)",
              fontsize=12, fontweight="bold", y=0.995)
 plt.tight_layout(rect=[0, 0, 1, 0.97])
-plt.savefig(r"D:\投稿\总院数据库\总院数据库\fig3_forest_OR_EN.png", dpi=200, bbox_inches="tight")
+plt.savefig(r"D:\投稿\总院数据库\总院数据库\fig3_forest_OR_EN.png", dpi=300, bbox_inches="tight")
 print("saved: fig3_forest_OR_EN.png")

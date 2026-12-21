@@ -33,13 +33,15 @@ def pts(s, v):
 
 max_pts = {s: pts(s, rng[s][1] if betas[s] > 0 else rng[s][0]) for s in sel}
 tot_max = sum(max_pts.values())
+tot_max = int(np.ceil(tot_max / 25.0)) * 25  # 向上取整到25的倍数
 
 fig, ax = plt.subplots(figsize=(12, 5.2))
 ax.set_xlim(-3.6, 10.4); ax.axis("off")
 X0, X1 = 0, 10
 
 def x_of_pts(p):
-    return X0 + (X1 - X0) * p / 100
+    # 全图统一用总分尺度: 0..tot_max 映射到 X0..X1
+    return X0 + (X1 - X0) * p / tot_max
 
 rows = [("Points", "points")]
 for s in sel:
@@ -49,7 +51,7 @@ rows.append(("Carotid plaque risk", "risk"))
 
 n = len(rows)
 ax.set_ylim(-n - 0.3, 0.8)
-ylabels = {"年龄_c": "Age (years)", "BMI_c": "BMI (kg/m2)", "HDL": "HDL-C (mmol/L)"}
+ylabels = {"年龄_c": "Age (years)", "BMI_c": "BMI (kg/m²)", "HDL": "HDL-C (mmol/L)"}
 
 for i, (name, kind) in enumerate(rows):
     yp = -i
@@ -81,7 +83,7 @@ for i, (name, kind) in enumerate(rows):
         def tp_of_prob(p):
             lp = np.log(p / (1 - p))
             return (lp - const_off) * 100 / span_max
-        probs = [0.1, 0.2, 0.3, 0.5, 0.7, 0.8, 0.9, 0.95]
+        probs = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95]
         tps = [tp_of_prob(p) for p in probs]
         lo_tp, hi_tp = max(0, min(tps) - 5), min(tot_max, max(tps) + 5)
         ax.plot([x_of_pts(lo_tp), x_of_pts(hi_tp)], [yp, yp], color="black", lw=1)
@@ -91,7 +93,9 @@ for i, (name, kind) in enumerate(rows):
                 ax.text(x_of_pts(tp), yp + 0.28, f"{p:.2f}", ha="center", fontsize=8)
 
 ax.set_title("Nomogram: carotid plaque risk in newly diagnosed T2DM "
-             "(age + BMI + HDL-C, corrected AUC = 0.81)", fontsize=12.5, fontweight="bold")
+             "(age + BMI + HDL-C, corrected AUC = 0.81)\n"
+             "Internally developed; not externally validated",
+             fontsize=12.5, fontweight="bold")
 plt.tight_layout()
-plt.savefig(r"D:\投稿\总院数据库\总院数据库\fig6_nomogram_EN.png", dpi=200, bbox_inches="tight")
+plt.savefig(r"D:\投稿\总院数据库\总院数据库\fig6_nomogram_EN.png", dpi=300, bbox_inches="tight")
 print("saved: fig6_nomogram_EN.png")

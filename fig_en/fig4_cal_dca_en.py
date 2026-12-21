@@ -35,8 +35,8 @@ d["lnTG"] = np.log(d["TG"].clip(lower=0.01))
 
 PRED = ["年龄_c", "男", "BMI_c", "腰围", "HbA1c_c", "FPG",
         "lnHOMA_IR", "lnHOMA_B", "lnTG", "HDL", "吸烟", "高血压"]
-OUT = {"脂肪肝": "Fatty liver", "斑块": "Carotid plaque",
-       "DPN_2条以上": "DPN (≥2 nerves)", "糖网": "Diabetic retinopathy"}
+OUT = {"斑块": "Carotid plaque", "脂肪肝": "Fatty liver",
+       "糖网": "Diabetic retinopathy", "DPN_2条以上": "DPN (≥2 nerves)"}
 
 summary = {}
 models = {}
@@ -104,8 +104,8 @@ for j, (ykey, yname) in enumerate(OUT.items()):
     axd.legend(frameon=False, fontsize=8)
     axd.spines[["top", "right"]].set_visible(False)
 
-fig.suptitle("Prediction models for complications at diagnosis in newly diagnosed T2DM "
-             "(LASSO-logistic, n = 339 cohort)", fontsize=13, fontweight="bold")
+fig.suptitle("Discrimination models for complications at diagnosis in newly diagnosed T2DM "
+             "(LASSO-logistic; source cohort n = 339; analysis samples n = 187–287)", fontsize=13, fontweight="bold")
 plt.tight_layout(rect=[0, 0, 1, 0.96])
-plt.savefig(r"D:\投稿\总院数据库\总院数据库\fig4_model_cal_dca_EN.png", dpi=200, bbox_inches="tight")
+plt.savefig(r"D:\投稿\总院数据库\总院数据库\fig4_model_cal_dca_EN.png", dpi=300, bbox_inches="tight")
 print("saved: fig4_model_cal_dca_EN.png")
